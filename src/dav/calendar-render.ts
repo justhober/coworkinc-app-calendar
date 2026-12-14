@@ -52,7 +52,7 @@ export function renderCalendarObject(resource: CalendarResource, userZone?: stri
 		// A DATE value names no zone, so an all-day event needs no VTIMEZONE.
 		if (zone && !event.allDay) zones.set(zone, Math.min(zones.get(zone) ?? Infinity, event.startsAt.getUTCFullYear()));
 	}
-	const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mailflare//Calendar//EN", "CALSCALE:GREGORIAN"];
+	const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hober Box//Calendar//EN", "CALSCALE:GREGORIAN"];
 	for (const [zone, year] of zones) lines.push(...buildVtimezone(zone, year));
 	for (const { event, recurrenceId } of parts) lines.push(...buildVevent(event, { stamp: formatIcsUtc(event.updatedAt ?? master.updatedAt), recurrenceId, uid, fallbackZone: userZone, alarm: true }));
 	lines.push("END:VCALENDAR");
@@ -61,5 +61,5 @@ export function renderCalendarObject(resource: CalendarResource, userZone?: stri
 
 /** A VCALENDAR holding only the VTIMEZONE of a zone, the value of `C:calendar-timezone`. */
 export function calendarTimezoneObject(zone: string): string {
-	return joinIcsLines(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mailflare//Calendar//EN", ...buildVtimezone(zone, new Date().getUTCFullYear()), "END:VCALENDAR"]);
+	return joinIcsLines(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hober Box//Calendar//EN", ...buildVtimezone(zone, new Date().getUTCFullYear()), "END:VCALENDAR"]);
 }
